@@ -1,0 +1,37 @@
+{
+  "Files": [
+    {
+      "Id": "/home/el-hadari/monitoring-cloud/wwwroot/azure-data.json",
+      "PackagePath": "staticwebassets/azure-data.json"
+    },
+    {
+      "Id": "/home/el-hadari/monitoring-cloud/wwwroot/css/style.css",
+      "PackagePath": "staticwebassets/css/style.css"
+    },
+    {
+      "Id": "/home/el-hadari/monitoring-cloud/wwwroot/index.html",
+      "PackagePath": "staticwebassets/index.html"
+    },
+    {
+      "Id": "/home/el-hadari/monitoring-cloud/wwwroot/js/app.js",
+      "PackagePath": "staticwebassets/js/app.js"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.build.monitoring-cloud.props",
+      "PackagePath": "build\\monitoring-cloud.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.buildMultiTargeting.monitoring-cloud.props",
+      "PackagePath": "buildMultiTargeting\\monitoring-cloud.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.buildTransitive.monitoring-cloud.props",
+      "PackagePath": "buildTransitive\\monitoring-cloud.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.monitoring-cloud.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

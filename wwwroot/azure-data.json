@@ -1,0 +1,14 @@
+{
+  "cpu_usage": 28,
+  "ram_usage": 45,
+  "status": "Online",
+  "servers": [
+    {
+      "nom": "vm-prod-01",
+      "type": "Virtual Machine",
+      "region": "East US",
+      "ip": "13.92.144.50",
+      "statut": "Actif"
+    }
+  ]
+}

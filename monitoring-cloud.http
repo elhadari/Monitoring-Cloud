@@ -1,0 +1,6 @@
+@monitoring_cloud_HostAddress = http://localhost:5223
+
+GET {{monitoring_cloud_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoring Cloud - Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div>
+            <div class="brand">
+                <i class="fa-solid fa-cloud"></i>
+                <div>Monitoring <span>Cloud</span></div>
+            </div>
+            <br><br>
+            <ul class="menu-list">
+                <li class="menu-item">
+                    <a href="#" class="menu-link active" data-target="dashboard"><i class="fa-solid fa-house"></i> Dashboard</a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" class="menu-link" data-target="serveurs"><i class="fa-solid fa-server"></i> Serveurs</a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" class="menu-link" data-target="alertes"><i class="fa-solid fa-bell"></i> Alertes</a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" class="menu-link" data-target="historique"><i class="fa-solid fa-clock-rotate-left"></i> Historique</a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" class="menu-link" data-target="parametres"><i class="fa-solid fa-gear"></i> Paramètres</a>
+                </li>
+                <li class="menu-item">
+                    <a href="#" class="menu-link" data-target="apropos"><i class="fa-solid fa-circle-info"></i> À propos</a>
+                </li>
+            </ul>
+        </div>
+
+        <div>
+            <div class="sb-footer">
+                <p style="color:#9ca3af; font-weight:600;">Système</p>
+                <p style="margin: 5px 0;"><span class="status-dot"></span> <span id="sb-status-text">Chargement...</span></p>
+                <hr style="border-color:#1e293b; margin:10px 0;">
+                <p id="sb-date" style="color:#6b7280; font-size:0.8rem;">--/--/----</p>
+                <p id="sb-time" style="color:#6b7280; font-size:0.8rem; font-weight: bold;">00:00:00</p>
+            </div>
+            <div class="copyright">© 2026 Monitoring Cloud</div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        
+        <div class="header">
+            <div style="display:flex; align-items:center; gap:15px;">
+                <i class="fa-solid fa-bars" style="font-size:1.2rem; cursor:pointer;"></i>
+                <h3 id="page-title" style="font-size:1.3rem; font-weight:600; display:flex; align-items:center; gap:10px;">
+                    <i class="fa-solid fa-wave-square" style="color:#3b82f6;"></i> Dashboard
+                </h3>
+            </div>
+            <div class="header-actions">
+                <i class="fa-solid fa-moon" id="theme-toggle" style="cursor:pointer; font-size:1.2rem;"></i>
+                <button class="btn-actualiser"><i class="fa-solid fa-rotate"></i> Actualiser</button>
+            </div>
+        </div>
+
+        <div id="content-dashboard" class="page-content active">
+            <div class="status-banner">
+                <div class="status-left">
+                    <div class="status-circle-icon"><i class="fa-solid fa-check"></i></div>
+                    <div class="status-text">
+                        <p>Statut global</p>
+                        <h2 id="global-status-title">Chargement...</h2>
+                        <p id="global-status-desc" style="color:#a7f3d0; font-size:0.85rem; margin-top:2px;">Connexion aux API Azure en cours...</p>
+                    </div>
+                </div>
+                <span class="online-badge" id="global-status-badge">WAIT</span>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card card-cpu">
+                    <div class="card-info"><p>CPU</p><h3 id="stat-cpu">--%</h3><span>Utilisation réelle</span></div>
+                    <div class="card-icon-circle" id="circle-cpu">--%</div>
+                </div>
+                <div class="card card-ram">
+                    <div class="card-info"><p>Mémoire (RAM)</p><h3 id="stat-ram">--%</h3><span>Utilisation réelle</span></div>
+                    <div class="card-icon-circle" id="circle-ram">--%</div>
+                </div>
+                <div class="card card-status">
+                    <div class="card-info"><p>Statut</p><h3 id="stat-status">--</h3><span>Système opérationnel</span></div>
+                    <div class="card-icon-circle"><i class="fa-solid fa-check"></i></div>
+                </div>
+                <div class="card card-time">
+                    <div class="card-info"><p>Dernière mise à jour</p><h3 id="card-clock">00:00:00</h3><span id="card-date">--/--/----</span></div>
+                    <div class="card-icon-circle"><i class="fa-solid fa-calendar-days"></i></div>
+                </div>
+            </div>
+
+            <div class="chart-section">
+                <div class="chart-header">
+                    <h4>Historique d'utilisation</h4>
+                    <select class="chart-filter"><option>Dernières 24 heures</option></select>
+                </div>
+                <div class="chart-container">
+                    <canvas id="monitoringChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div id="content-serveurs" class="page-content">
+            <div class="simple-panel">
+                <h4><i class="fa-solid fa-server"></i> Liste des Serveurs Azure</h4>
+                <p>Voici les machines virtuelles et services actuellement surveillés en temps réel :</p>
+                <table class="custom-table">
+                    <thead>
+                        <tr><th>Nom</th><th>Type</th><th>Région</th><th>IP Publique</th><th>Statut</th></tr>
+                    </thead>
+                    <tbody id="table-servers-body">
+                        <tr><td colspan="5" style="text-align:center; color:#6b7280;">Chargement des données...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="content-alertes" class="page-content">
+            <div class="simple-panel">
+                <h4><i class="fa-solid fa-bell"></i> Notifications & Alertes</h4>
+                <p>Aucune alerte n'est déclenchée pour le moment. Le système est stable.</p>
+                <div class="alert-box alert-success">
+                    <i class="fa-solid fa-circle-check"></i> <strong>Système sain :</strong> Aucune erreur détectée au cours des 7 derniers jours.
+                </div>
+            </div>
+        </div>
+
+        <div id="content-historique" class="page-content">
+            <div class="simple-panel">
+                <h4><i class="fa-solid fa-clock-rotate-left"></i> Historique des activités (Logs)</h4>
+                <p>Affichage des derniers journaux d'événements du système Azure :</p>
+                <div class="log-terminal" id="log-terminal-container"></div>
+            </div>
+        </div>
+
+        <div id="content-parametres" class="page-content">
+            <div class="simple-panel">
+                <h4><i class="fa-solid fa-gear"></i> Configuration (Paramètres)</h4>
+                <p>Vous pouvez modifier ici le comportement de l'outil de supervision :</p>
+                <div style="margin-top: 15px;">
+                    <label><input type="checkbox" checked> Envoyer des alertes par e-mail en cas de problème</label><br><br>
+                    <label><input type="checkbox" checked> Actualiser automatiquement les indicateurs toutes les 30 secondes</label>
+                </div>
+            </div>
+        </div>
+
+        <div id="content-apropos" class="page-content">
+            <div class="simple-panel">
+                <h4><i class="fa-solid fa-circle-info"></i> À propos du projet</h4>
+                <p><strong>Projet :</strong> Monitoring Cloud - Surveillance des services Azure</p>
+                <p><strong>Version de l'outil :</strong> v1.0.0 (2026)</p>
+                <p>Cette application permet de visualiser de manière simple et rapide l'état de santé de vos infrastructures Microsoft Azure à l'aide des API et des journaux d'événements.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
